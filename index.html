@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>Entrance UG | IIM Bangalore DBE Test Score Calculator</title><link rel="stylesheet" href="styles.css"/></head>
+<body>
+  <nav class="eug-nav-wrapper">
+    <div class="eug-nav-container">
+      <a href="https://www.entranceug.com/" class="eug-logo-group"><span class="eug-logo">Entrance<span> UG</span><sup>®</sup></span></a>
+      <input type="checkbox" id="eug-mobile-toggle" class="eug-menu-checkbox"/><label for="eug-mobile-toggle" class="eug-menu-btn" aria-label="Open navigation">☰</label>
+      <ul class="eug-nav-links">
+        <li><a href="https://www.entranceug.com/s/store">All Mocks</a></li><li><a href="https://www.entranceug.com/s/pages/pricing">IPMAT/JIPMAT Mocks</a></li><li><a href="https://www.entranceug.com/s/pages/cuet-mocks">CUET Mocks</a></li><li><a href="https://www.entranceug.com/products">Free Resources</a></li><li><a href="https://www.entranceug.com/s/pages/mentorship-batch">Mentorship Batch</a></li><li><a href="https://www.entranceug.com/courses/Reading-Comprehension--68ea3a01f8e35916c1d9d314">Daily RC's</a></li>
+        <li class="eug-enroll-group"><span class="eug-status-dot"></span><a href="https://www.entranceug.com/t/u/activeCourses" class="eug-btn-enroll">Login</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="shell">
+    <header class="calculator-head"><p class="kicker">ENTRANCE UG · IIM BANGALORE DBE TEST</p><h1>Score Calculator</h1><p>Get your estimated score and live rank from your official response sheet.</p></header>
+    <section id="accessCard" class="calculator">
+      <form id="accessForm"><div class="top-fields"><label>Mobile number<input id="phone" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="9876543210" required/></label><label>Email<input id="email" type="email" autocomplete="email" placeholder="you@example.com" required/></label></div>
+      <label>Category<select id="category" required><option value="" selected disabled>Select your category</option><option>General</option><option>NC-OBC</option><option>EWS</option><option>SC</option><option>ST</option><option>PwD</option></select></label>
+      <div class="source-toggle"><span class="active">⌁&nbsp; Response Sheet URL <em>✧ RECOMMENDED</em></span><span class="inactive">▤&nbsp; Secure auto-import</span></div>
+      <label>IIMB response-sheet URL<input id="responseUrl" type="url" placeholder="https://cdn.digialm.com/..." required/></label><p class="hint">Open your IIM Bangalore DBE response sheet and copy the complete page URL. We’ll auto-read the selected answers—usually within a few seconds.</p>
+      <details class="help"><summary>Where do I find this URL?</summary><p>Open your official response sheet in a browser. Copy its full address from the browser’s address bar, then paste it above. It must be a Digialm response-sheet link.</p></details><button id="calculateButton" class="calculate" type="submit">Calculate My Score</button><p id="submissionMessage" class="form-message" aria-live="polite"></p><p class="privacy-note">We use this information only to calculate and save your estimated result. No password is required.</p></form>
+    </section>
+    <section id="app" hidden><header class="dashboard-header"><div><p class="kicker">ENTRANCE UG · IIM BANGALORE DBE TEST</p><h2>Your estimated result</h2></div><button id="switchUser" class="quiet-button" type="button">Calculate another result</button></header><section class="result-grid"><article class="result-card"><p>Estimated score</p><strong id="score">0</strong><small>Based on the answer key currently loaded</small></article><article class="result-card"><p>Live rank</p><strong id="rank">—</strong><small>Among all saved calculator entries</small></article><article class="result-card"><p>Accuracy</p><strong id="accuracy">0%</strong><small><span id="correct">0</span> correct · <span id="incorrect">0</span> incorrect</small></article></section><section class="panel"><div class="panel-heading"><div><p class="kicker">LIVE LEADERBOARD</p><h3>Current standings</h3></div><span id="profilePhone" class="profile-phone">—</span></div><ol id="leaderboard" class="leaderboard"></ol></section><details class="panel admin-card"><summary>Answer key setup (prototype admin panel)</summary><p>One line per question: <code>question_id,correct_option,correct_marks,wrong_marks</code></p><textarea id="answerKey" rows="9"></textarea><div class="button-row"><button id="saveAnswerKey" type="button">Save answer key</button><button id="loadExample" class="quiet-button" type="button">Load example key</button></div><p id="answerKeyMessage" class="form-message" aria-live="polite"></p></details></section>
+  </main><script src="app.js"></script>
+</body></html>
